@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donna Requinte | Brigadeiros Gourmet</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Model Viewer (3D) -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuração do Tailwind com as Cores da Marca e Animações do Shader -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bordeaux: '#75131C', // Cor exata do "Donna"
+                            gold: '#B8924B',     // Cor exata do "Requinte"
+                            cream: '#FDFBF7',    // Creme super claro para ALTO contraste
+                            brown: '#2C1B1A',    // Castanho quase preto para textos super nítidos
+                            terracotta: '#9A3A32', // Tom acentuado derivado do bordeaux
+                            rose: '#E6D3D1',     // Tom suave
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        blob: "blob 12s infinite alternate",
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            "0%": { transform: "translate(0px, 0px) scale(1)" },
+                            "33%": { transform: "translate(50px, -50px) scale(1.1)" },
+                            "66%": { transform: "translate(-40px, 40px) scale(0.9)" },
+                            "100%": { transform: "translate(0px, 0px) scale(1)" },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos Personalizados */
+        body {
+            background-color: transparent; 
+            color: #2C1B1A;
+        }
+        
+        /* Ocultar barra de rolagem em carrossel horizontal se necessário */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Estilização do Model Viewer */
+        model-viewer {
+            width: 100%;
+            height: 300px; 
+            background-color: transparent;
+            --poster-color: transparent;
+        }
+
+        /* Estilo para o vídeo se comportar bem dentro do card */
+        video {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95); /* Mais opaco para melhor contraste de leitura */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(184, 146, 75, 0.2); /* Borda com o novo dourado */
+        }
+
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(117, 19, 28, 0.25);
+        }
+
+        /* Cursor personalizado para áreas arrastáveis */
+        .cursor-grab {
+            cursor: grab;
+        }
+        .cursor-grabbing {
+            cursor: grabbing;
+        }
+        
+        /* Animações extras */
+        @keyframes pulse-border {
+            0% { border-color: rgba(184, 146, 75, 0.3); }
+            50% { border-color: rgba(184, 146, 75, 1); box-shadow: 0 0 15px rgba(184, 146, 75, 0.5); }
+            100% { border-color: rgba(184, 146, 75, 0.3); }
+        }
+        .building-box-highlight {
+            animation: pulse-border 2s infinite;
+        }
+
+        /* Classes de delay para o Shader Nativo */
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        .animation-delay-6000 { animation-delay: 6s; }
+    </style>
+</head>
+<body class="font-sans antialiased pb-20 relative">
+
+    <!-- SHADER GRADIENT BACKGROUND (NATIVO CSS - MESH GRADIENT) -->
+    <!-- Resolve o problema do iframe, não atrasa o carregamento e funciona 100% offline/online -->
+    <div class="fixed inset-0 w-full h-full -z-50 overflow-hidden pointer-events-none bg-brand-cream">
+        <!-- Esferas de luz coloridas animadas -->
+        <div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-brand-bordeaux rounded-full mix-blend-multiply filter blur-[100px] opacity-30 animate-blob"></div>
+        <div class="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-brand-gold rounded-full mix-blend-multiply filter blur-[100px] opacity-30 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[10%] w-[70%] h-[70%] bg-brand-rose rounded-full mix-blend-multiply filter blur-[120px] opacity-50 animate-blob animation-delay-4000"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-terracotta rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-blob animation-delay-6000"></div>
+        
+        <!-- Camada de vidro por cima para criar o efeito "Fluído/Água" e melhorar a legibilidade -->
+        <div class="absolute inset-0 bg-brand-cream/60 backdrop-blur-[60px]"></div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notification" class="fixed top-24 left-1/2 transform -translate-x-1/2 -translate-y-[150%] opacity-0 transition-all duration-500 z-[100] pointer-events-none flex items-center gap-3 bg-brand-bordeaux text-white px-6 py-4 rounded-xl shadow-2xl font-bold font-sans text-sm w-[90%] max-w-md border border-brand-gold/30">
+        <i data-lucide="info" class="flex-shrink-0 w-5 h-5 text-brand-gold"></i>
+        <span id="toast-message" class="leading-tight">Mensagem de aviso aqui.</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg shadow-sm border-b border-brand-gold/20" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-[72px]">
+                <!-- Logo Mobile/Compacto SVG -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="flex items-center transition-transform hover:scale-105">
+                        <img src="Requinte_not_circle.svg" alt="Donna Requinte" class="h-12 md:h-14 w-auto object-contain">
+                    </a>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-brand-brown hover:text-brand-bordeaux font-bold transition">Início</a>
+                    <a href="#menu" class="text-brand-brown hover:text-brand-bordeaux font-bold transition">Cardápio</a>
+                    <a href="#sobre" class="text-brand-brown hover:text-brand-bordeaux font-bold transition">Sobre</a>
+                    
+                    <button onclick="toggleCart()" class="relative p-2 text-brand-bordeaux hover:text-brand-gold transition cursor-pointer">
+                        <i data-lucide="shopping-bag"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-brand-bordeaux rounded-full opacity-0 transition-opacity">0</span>
+                    </button>
+                </div>
+
+                <!-- Menu Mobile Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-brand-bordeaux hover:text-brand-gold transition cursor-pointer">
+                        <i data-lucide="shopping-bag"></i>
+                        <span id="cart-count-mobile" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-[10px] font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-brand-bordeaux rounded-full opacity-0 transition-opacity">0</span>
+                    </button>
+                    <button class="text-brand-bordeaux hover:text-brand-gold p-2">
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="block font-serif text-xl italic text-brand-gold mb-4 animate-fade-in-up font-bold drop-shadow-sm">Alto risco de se apaixonar</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-brand-bordeaux mb-6 leading-tight drop-shadow-sm">
+                A Arte do <br/>Brigadeiro Gourmet
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-brand-brown font-medium mb-10 leading-relaxed drop-shadow-sm">
+                Uma experiência imersiva de sabor. Explore nossos doces artesanais em detalhes tridimensionais antes de saborear.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#menu" class="btn-primary px-8 py-4 bg-brand-bordeaux text-brand-cream font-serif text-lg font-bold rounded-full border border-transparent hover:bg-brand-brown transition duration-300 shadow-lg">
+                    Ver Cardápio
+                </a>
+                <a href="#sobre" class="px-8 py-4 bg-white/80 backdrop-blur-sm text-brand-bordeaux font-serif text-lg font-bold rounded-full border border-brand-bordeaux hover:bg-brand-bordeaux hover:text-brand-cream transition duration-300 shadow-lg">
+                    Nossa História
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- SEÇÃO DE CAIXAS -->
+            <div class="mb-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-serif font-bold text-brand-bordeaux mb-4">Monte Sua Caixa</h2>
+                    <p class="text-brand-brown font-medium text-lg">O presente perfeito ou a desculpa ideal para uma degustação completa.</p>
+                    <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full mt-6"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                    <!-- Caixa 4 Unidades -->
+                    <div id="box-option-4" class="glass-card rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col group border-2 border-transparent hover:border-brand-gold/50 relative bg-white/90 backdrop-blur-md">
+                        <div class="h-[250px] overflow-hidden relative">
+                            <img src="Caixa_4.png" alt="Caixa com 4 Brigadeiros" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <span class="bg-brand-bordeaux text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">Degustação</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow text-center bg-transparent">
+                            <h4 class="text-3xl font-serif font-bold text-brand-bordeaux mb-2">Caixa Clássica</h4>
+                            <p class="text-brand-bordeaux font-bold text-lg mb-4">4 Unidades</p>
+                            <p class="text-brand-brown text-sm mb-8 font-medium leading-relaxed">Escolha 4 sabores da nossa seleção para montar uma caixa delicada, ideal para presentear com sofisticação.</p>
+                            <button onclick="startBox(4)" class="w-full py-4 bg-brand-gold text-white rounded-xl hover:bg-white border-2 border-brand-gold hover:border-brand-bordeaux hover:text-brand-bordeaux transition duration-300 font-serif font-bold text-lg shadow-md hover:shadow-lg flex justify-center items-center gap-2 relative z-10">
+                                <i data-lucide="package-open" size="20"></i> Montar Caixa
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Caixa 6 Unidades -->
+                    <div id="box-option-6" class="glass-card rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300 flex flex-col group border-2 border-transparent hover:border-brand-gold/50 relative bg-white/90 backdrop-blur-md">
+                        <div class="h-[250px] overflow-hidden relative">
+                            <img src="Caixa_6.png" alt="Caixa com 6 Brigadeiros" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <span class="bg-brand-bordeaux text-brand-cream text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide border border-brand-cream/30">Experiência Completa</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow text-center bg-transparent">
+                            <h4 class="text-3xl font-serif font-bold text-brand-bordeaux mb-2">Caixa Requinte</h4>
+                            <p class="text-brand-bordeaux font-bold text-lg mb-4">6 Unidades</p>
+                            <p class="text-brand-brown text-sm mb-8 font-medium leading-relaxed">Leve uma experiência completa de sabores. A opção favorita para compartilhar (ou não) momentos especiais.</p>
+                            <button onclick="startBox(6)" class="w-full py-4 bg-brand-gold text-white rounded-xl hover:bg-white border-2 border-brand-gold hover:border-brand-bordeaux hover:text-brand-bordeaux transition duration-300 font-serif font-bold text-lg shadow-md hover:shadow-lg flex justify-center items-center gap-2 relative z-10">
+                                <i data-lucide="package-open" size="20"></i> Montar Caixa
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TÍTULO DOS SABORES -->
+            <div id="sabores-title" class="text-center mb-12 scroll-mt-24">
+                <h2 class="text-4xl font-serif font-bold text-brand-bordeaux mb-4">Sabores Individuais</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Grid do Cardápio -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Os itens serão injetados aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section (Sobre) -->
+    <!-- Adicionado bg-white/80 e backdrop-blur para dar uma quebra no shader e melhorar foco na leitura -->
+    <section id="sobre" class="py-24 relative overflow-hidden bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Lado da Imagem -->
+                <div class="relative group">
+                    <div class="absolute -top-4 -left-4 w-32 h-32 border-t-4 border-l-4 border-brand-gold rounded-tl-3xl transition-all duration-500 group-hover:scale-95"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 border-b-4 border-r-4 border-brand-gold rounded-br-3xl transition-all duration-500 group-hover:scale-95"></div>
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl">
+                        <img src="NossaHistoria.jpg" alt="Confeitaria Artesanal Donna Requinte" class="w-full h-[500px] object-cover relative z-10 transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-brand-bordeaux/10 z-20"></div>
+                    </div>
+                    <!-- Elemento decorativo atrás -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[90%] bg-brand-gold/10 rounded-full blur-3xl -z-0"></div>
+                </div>
+
+                <!-- Lado do Texto -->
+                <div>
+                    <span class="text-brand-gold font-serif text-2xl italic mb-3 block font-bold">Tradição & Afeto</span>
+                    <h2 class="text-5xl lg:text-6xl font-serif font-bold text-brand-bordeaux mb-8 leading-none">
+                        Mais que um doce,<br/>uma memória.
+                    </h2>
+                    
+                    <div class="space-y-6 text-brand-brown font-medium text-lg leading-relaxed">
+                        <p>
+                            A <strong class="font-serif text-brand-bordeaux text-xl">Donna Requinte</strong> nasceu de um sonho simples: transformar o tradicional brigadeiro brasileiro em uma experiência de alta gastronomia, sem perder a essência do "feito em casa".
+                        </p>
+                        <p>
+                            Não utilizamos apenas chocolate; utilizamos emoções. Cada receita é desenvolvida com o renomado <strong class="text-brand-bordeaux">chocolate belga Callebaut</strong>, frutas frescas selecionadas e ingredientes nobres, sem conservantes ou atalhos.
+                        </p>
+                        <p>
+                            Nossa cozinha é um ateliê onde o tempo passa mais devagar. Respeitamos o ponto exato de cada massa, a temperatura precisa da temperagem e a delicadeza de cada boleado manual. É o sabor da infância, com a sofisticação que você merece.
+                        </p>
+                    </div>
+
+                    <div class="mt-12 flex gap-12 border-t border-brand-brown/20 pt-8">
+                        <div class="text-center">
+                            <span class="block text-5xl font-serif font-bold text-brand-bordeaux mb-1">5</span>
+                            <span class="text-xs text-brand-brown uppercase tracking-widest font-bold">Meses marcando histórias</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-5xl font-serif font-bold text-brand-bordeaux mb-1">5k+</span>
+                            <span class="text-xs text-brand-brown uppercase tracking-widest font-bold">Doces Entregues</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="block text-5xl font-serif font-bold text-brand-bordeaux mb-1">100%</span>
+                            <span class="text-xs text-brand-brown uppercase tracking-widest font-bold">Artesanal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização Section -->
+    <section id="localizacao" class="py-20 border-t border-brand-gold/30 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif font-bold text-brand-bordeaux mb-4">Onde Estamos</h2>
+                <p class="text-brand-brown font-medium text-lg">Venha retirar sua encomenda ou fazer uma visita ao nosso ateliê.</p>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full mt-6"></div>
+            </div>
+
+            <div class="bg-white/90 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl flex flex-col lg:flex-row border border-brand-gold/20">
+                <!-- Informações de Contato -->
+                <div class="p-10 lg:w-1/3 flex flex-col justify-center bg-brand-bordeaux text-brand-cream relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10">
+                        <i data-lucide="map" class="w-48 h-48"></i>
+                    </div>
+                    
+                    <!-- Logo SVG -->
+                    <div class="flex items-center mb-8 relative z-10">
+                        <img src="Broche_logo.svg" alt="Donna Requinte" class="h-24 md:h-32 w-auto object-contain">
+                    </div>
+                    
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="map-pin" class="text-brand-gold mt-1 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-bold text-lg mb-1 text-white">Nosso Endereço</p>
+                                <p class="text-brand-cream/90 leading-relaxed text-sm font-medium">Av. Presidente Vargas, 465<br>Jardim do Lago<br>Atibaia - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="clock" class="text-brand-gold mt-1 flex-shrink-0"></i>
+                            <div>
+                                <p class="font-bold text-lg mb-1 text-white">Horários</p>
+                                <p class="text-brand-cream/90 text-sm font-medium">Seg a Sáb: 09h às 18h<br>Domingos: Fechado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.google.com/?q=Av.+Presidente+Vargas,+465+-+Jardim+do+Lago,+Atibaia+-+SP" target="_blank" class="mt-10 py-4 bg-brand-gold text-brand-bordeaux rounded-xl hover:bg-white transition duration-300 font-bold text-center flex items-center justify-center gap-2 shadow-lg relative z-10">
+                        <i data-lucide="navigation" size="18"></i> Traçar Rota
+                    </a>
+                </div>
+
+                <!-- Google Maps iframe -->
+                <div class="h-[400px] lg:h-auto lg:w-2/3 relative bg-brand-cream">
+                    <iframe 
+                        src="https://maps.google.com/maps?q=Av.%20Presidente%20Vargas,%20465%20Jardim%20do%20Lago,%20Atibaia&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="absolute inset-0 w-full h-full object-cover grayscale-[20%] contrast-125">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-bordeaux text-brand-cream py-16 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <!-- Logo SVG no Footer -->
+                <a href="#home" class="flex items-center justify-center md:justify-start mb-6 transition-transform hover:scale-105">
+                    <img src="Broche_logo.svg" alt="Donna Requinte" class="h-28 md:h-36 w-auto object-contain">
+                </a>
+                <p class="text-brand-rose font-medium">
+                    Transformando chocolate e afeto em pequenas obras de arte comestíveis.
+                </p>
+            </div>
+            <div>
+                <h3 class="font-serif text-2xl font-bold text-brand-gold mb-6">Contato</h3>
+                <ul class="space-y-4 text-brand-cream font-medium">
+                    <li class="flex items-center justify-center md:justify-start gap-3">
+                        <i data-lucide="phone" size="20" class="text-brand-gold"></i> (11) 94023-8554
+                    </li>
+                    <li class="flex items-center justify-center md:justify-start gap-3">
+                        <i data-lucide="mail" size="20" class="text-brand-gold"></i> contato@donnarequinte.com.br
+                    </li>
+                    <li class="flex items-center justify-center md:justify-start gap-3">
+                        <i data-lucide="map-pin" size="20" class="text-brand-gold"></i> Atibaia, SP
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-serif text-2xl font-bold text-brand-gold mb-6">Social</h3>
+                <div class="flex justify-center md:justify-start gap-6">
+                    <a href="https://www.instagram.com/donnarequinte/" target="_blank" rel="noopener noreferrer" class="bg-white/10 p-3 rounded-full hover:bg-brand-gold hover:text-brand-bordeaux transition duration-300"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-brand-cream/20 mt-12 pt-8 text-center text-sm text-brand-cream/70 font-medium">
+            &copy; 2026 Donna Requinte. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- BARRA FLUTUANTE: MONTAR CAIXA -->
+    <div id="box-banner" class="fixed bottom-0 left-0 w-full bg-brand-bordeaux text-brand-cream p-4 transform translate-y-full transition-transform duration-500 z-40 shadow-[0_-10px_40px_rgba(117,19,28,0.4)] border-t-4 border-brand-gold">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-5">
+                <div class="bg-brand-gold text-brand-bordeaux font-bold rounded-full w-14 h-14 flex items-center justify-center text-2xl shadow-inner border-2 border-white/30" id="box-progress">
+                    0/4
+                </div>
+                <div>
+                    <h4 class="font-serif text-2xl font-bold tracking-wide text-white">Montando sua Caixa</h4>
+                    <p class="text-sm text-brand-rose font-medium" id="box-status-text">Adicione os sabores desejados abaixo.</p>
+                </div>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <button onclick="cancelBox()" class="flex-1 md:flex-none px-6 py-3 border-2 border-brand-rose/50 text-brand-rose rounded-xl hover:bg-brand-rose/10 hover:text-white transition text-sm font-bold uppercase tracking-wider">Cancelar</button>
+                <button id="box-finish-btn" onclick="finishBox()" class="flex-1 md:flex-none px-8 py-3 bg-brand-gold text-brand-bordeaux font-bold rounded-xl hover:bg-white transition hidden shadow-lg uppercase tracking-wider items-center justify-center gap-2">
+                    <i data-lucide="check-circle" size="18"></i> Concluir Caixa
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR DO CARRINHO -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden transition-opacity duration-300 opacity-0 backdrop-blur-sm" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full md:w-[450px] bg-brand-cream z-[70] transform translate-x-full transition-transform duration-300 shadow-[0_0_40px_rgba(0,0,0,0.3)] flex flex-col">
+        
+        <!-- Cabeçalho -->
+        <div class="px-6 py-6 bg-brand-bordeaux text-brand-cream flex justify-between items-center shadow-md z-10 relative border-b-4 border-brand-gold">
+            <div class="flex items-center gap-3">
+                <i data-lucide="shopping-bag" size="24" class="text-brand-gold"></i>
+                <h3 class="font-serif text-2xl font-bold tracking-wider text-white">Sua Sacola</h3>
+            </div>
+            <button onclick="toggleCart()" class="text-brand-cream hover:text-brand-gold transition p-2 bg-white/10 rounded-full">
+                <i data-lucide="x" size="20"></i>
+            </button>
+        </div>
+        
+        <!-- Área de Scroll Unificada (Itens + Configurações de Frete) -->
+        <div class="flex-grow overflow-y-auto">
+            
+            <!-- Lista de Itens -->
+            <div id="cart-items-container" class="p-6 space-y-4">
+                <!-- Preenchido via JS -->
+            </div>
+            
+            <!-- OPÇÕES DE ENTREGA / RETIRADA -->
+            <div id="delivery-config-container" class="px-6 pb-8 pt-4 hidden">
+                <h4 class="font-serif text-xl font-bold text-brand-bordeaux mb-4 border-t border-brand-brown/20 pt-6">Método de Recebimento</h4>
+                
+                <div class="flex gap-3 mb-5">
+                    <button id="btn-delivery" onclick="setDeliveryMethod('delivery')" class="flex-1 py-3 text-sm font-bold rounded-xl border-2 border-brand-bordeaux bg-brand-bordeaux text-brand-cream transition shadow-md">
+                        <i data-lucide="truck" class="inline w-4 h-4 mr-1"></i> Entrega
+                    </button>
+                    <button id="btn-pickup" onclick="setDeliveryMethod('pickup')" class="flex-1 py-3 text-sm font-bold rounded-xl border-2 border-brand-bordeaux text-brand-bordeaux bg-white hover:bg-brand-bordeaux/5 transition">
+                        <i data-lucide="store" class="inline w-4 h-4 mr-1"></i> Retirar
+                    </button>
+                </div>
+
+                <!-- Bloco Entrega -->
+                <div id="delivery-info" class="space-y-3 block transition-all">
+                    <div class="bg-brand-gold/20 border border-brand-gold text-brand-bordeaux p-3 rounded-xl text-xs font-bold flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0 text-brand-bordeaux"></i> Entregas exclusivas para Atibaia - SP
+                    </div>
+                    
+                    <!-- Integração ViaCEP -->
+                    <div class="flex gap-2">
+                        <input type="text" id="delivery-cep" placeholder="CEP (Só números)" maxlength="9" class="w-2/3 p-3.5 rounded-xl border-2 border-brand-brown/20 focus:outline-none focus:border-brand-bordeaux bg-white text-brand-brown font-medium text-sm transition-colors shadow-sm">
+                        <button onclick="buscarCEP()" class="w-1/3 bg-brand-bordeaux text-brand-cream rounded-xl text-sm font-bold hover:bg-brand-brown transition shadow-md flex justify-center items-center gap-1">
+                            <i data-lucide="search" size="16"></i> Buscar
+                        </button>
+                    </div>
+                    <p id="cep-error" class="text-red-600 text-xs hidden font-bold px-1"></p>
+
+                    <!-- Campos de Endereço -->
+                    <input type="text" id="delivery-street" placeholder="Rua / Logradouro" readonly class="w-full p-3.5 rounded-xl border-2 border-brand-brown/10 bg-brand-brown/5 text-brand-brown font-bold text-sm transition-colors cursor-not-allowed">
+                    
+                    <div class="flex gap-2">
+                        <input type="text" id="delivery-number" placeholder="Número" class="w-1/3 p-3.5 rounded-xl border-2 border-brand-brown/20 focus:outline-none focus:border-brand-bordeaux bg-white text-brand-brown font-medium text-sm transition-colors shadow-sm">
+                        <input type="text" id="delivery-neighborhood" placeholder="Bairro" readonly class="w-2/3 p-3.5 rounded-xl border-2 border-brand-brown/10 bg-brand-brown/5 text-brand-brown font-bold text-sm transition-colors cursor-not-allowed">
+                    </div>
+                    
+                    <input type="text" id="delivery-complement" placeholder="Complemento (Opcional)" class="w-full p-3.5 rounded-xl border-2 border-brand-brown/20 focus:outline-none focus:border-brand-bordeaux bg-white text-brand-brown font-medium text-sm transition-colors shadow-sm">
+                    
+                    <button onclick="calcularFrete()" id="btn-calc-frete" class="w-full py-4 border-2 border-brand-gold text-brand-bordeaux rounded-xl bg-white hover:bg-brand-gold hover:text-white transition font-bold text-sm flex justify-center items-center gap-2 mt-2 shadow-sm">
+                        <i data-lucide="map" size="18"></i> Calcular Valor do Frete
+                    </button>
+                    
+                    <div id="freight-result" class="bg-green-100 border-2 border-green-500 text-green-900 p-4 rounded-xl text-sm font-medium hidden flex justify-between items-center shadow-sm">
+                        <span id="freight-distance" class="flex items-center gap-2 font-bold"><i data-lucide="route" size="16"></i> </span>
+                        <span id="freight-value" class="font-extrabold text-lg"></span>
+                    </div>
+                </div>
+
+                <!-- Bloco Retirada -->
+                <div id="pickup-info" class="space-y-2 hidden transition-all">
+                    <p class="text-xs text-brand-brown font-bold mb-2 uppercase tracking-wider">Nosso endereço para retirada:</p>
+                    <div class="bg-white p-4 rounded-xl border-2 border-brand-gold/50 shadow-sm text-sm text-brand-bordeaux font-bold flex items-start gap-3">
+                        <i data-lucide="map" class="w-6 h-6 flex-shrink-0 text-brand-gold"></i>
+                        <span class="leading-relaxed">Av. Presidente Vargas, 465<br>Jardim do Lago - Atibaia, SP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rodapé do Checkout (Fixo embaixo) -->
+        <div class="p-6 bg-white border-t-2 border-brand-brown/10 shadow-[0_-5px_20px_rgba(0,0,0,0.05)] z-10 relative">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-brand-brown font-bold text-sm">Subtotal</span>
+                <span id="cart-subtotal-price" class="text-sm font-bold text-brand-brown">R$ 0,00</span>
+            </div>
+            <div id="cart-delivery-fee-row" class="flex justify-between items-center mb-4 pb-4 border-b-2 border-brand-brown/5 hidden">
+                <span class="text-brand-brown font-bold text-sm">Taxa de Entrega</span>
+                <span id="cart-delivery-fee" class="text-sm font-bold text-brand-terracotta">R$ 0,00</span>
+            </div>
+            
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-brand-brown font-extrabold text-lg uppercase tracking-widest">Total</span>
+                <span id="cart-total-price" class="text-4xl font-serif font-bold text-brand-bordeaux">R$ 0,00</span>
+            </div>
+            <button onclick="checkoutWhatsApp()" class="w-full py-4 bg-green-600 text-white rounded-xl hover:bg-green-700 transition duration-300 font-extrabold text-lg shadow-lg hover:shadow-xl flex justify-center items-center gap-3">
+                <i data-lucide="smartphone" size="24"></i>
+                Finalizar no WhatsApp
+            </button>
+            <p class="text-center text-xs text-brand-brown/80 font-bold mt-4">O pagamento será combinado diretamente no WhatsApp.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script>
+        // Inicializar ícones
+        lucide.createIcons();
+
+        // --- SISTEMA DE TOAST (NOTIFICAÇÃO ELEGANTE) ---
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            toast.classList.remove('-translate-y-[150%]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            lucide.createIcons();
+            
+            // Auto esconder após 3.5 segundos
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-[150%]', 'opacity-0');
+            }, 3500);
+        };
+
+        // --- CONFIGURAÇÃO GLOBAL DE VELOCIDADE ---
+        const VIDEO_PLAYBACK_SPEED = 0.75; 
+
+        // --- INTEGRAÇÃO DISTANCEMATRIX.AI ---
+        const DISTANCE_MATRIX_API_KEY = "J9Qxns7iTs3bQgwpgFxrqNUTN7zCGxzU4BqwDyDqjyds3L9x7lOMzKgREHF8YxpX";
+        
+        let calculatedDeliveryFee = null;
+        let calculatedDistanceText = "";
+
+        // --- INTEGRAÇÃO VIACEP (GRATUITA) ---
+        window.buscarCEP = async function() {
+            const cepInput = document.getElementById('delivery-cep');
+            const errorEl = document.getElementById('cep-error');
+            
+            let cep = cepInput.value.replace(/\D/g, '');
+
+            if (cep.length !== 8) {
+                errorEl.innerText = "Por favor, introduza um CEP válido com 8 dígitos.";
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            const originalBtnText = cepInput.nextElementSibling.innerHTML;
+            cepInput.nextElementSibling.innerHTML = `<i data-lucide="loader-2" class="animate-spin" size="16"></i>`;
+            lucide.createIcons();
+
+            try {
+                const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const data = await response.json();
+
+                if (data.erro) {
+                    errorEl.innerText = "CEP não encontrado.";
+                    errorEl.classList.remove('hidden');
+                } else if (data.localidade !== "Atibaia") {
+                    errorEl.innerText = `Atenção: Este CEP é de ${data.localidade}. Apenas efetuamos entregas em Atibaia.`;
+                    errorEl.classList.remove('hidden');
+                } else {
+                    document.getElementById('delivery-street').value = data.logradouro;
+                    document.getElementById('delivery-neighborhood').value = data.bairro;
+                    
+                    calculatedDeliveryFee = null;
+                    document.getElementById('freight-result').classList.add('hidden');
+                    updateCartTotal();
+                    
+                    document.getElementById('delivery-number').focus(); 
+                }
+            } catch (error) {
+                errorEl.innerText = "Erro ao contactar os correios. Tente novamente.";
+                errorEl.classList.remove('hidden');
+            } finally {
+                cepInput.nextElementSibling.innerHTML = originalBtnText;
+                lucide.createIcons();
+            }
+        };
+
+        document.getElementById('delivery-cep').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                buscarCEP();
+            }
+        });
+
+        // --- CÁLCULO DE DISTÂNCIA E FRETE ---
+        window.calcularFrete = async function() {
+            const street = document.getElementById('delivery-street').value.trim();
+            const number = document.getElementById('delivery-number').value.trim();
+            const neighborhood = document.getElementById('delivery-neighborhood').value.trim();
+            const btnCalc = document.getElementById('btn-calc-frete');
+            
+            if(!street || !neighborhood) {
+                showToast("Por favor, busque o seu CEP primeiro para preencher a rua.");
+                return;
+            }
+            if(!number) {
+                document.getElementById('delivery-number').classList.add('border-red-500', 'bg-red-50');
+                setTimeout(() => document.getElementById('delivery-number').classList.remove('border-red-500', 'bg-red-50'), 2000);
+                document.getElementById('delivery-number').focus();
+                return;
+            }
+
+            const originalBtnText = btnCalc.innerHTML;
+            btnCalc.innerHTML = `<i data-lucide="loader-2" class="animate-spin" size="16"></i> Calculando...`;
+            lucide.createIcons();
+
+            const isStoreAddress = street.toLowerCase().includes("vargas") && number.includes("465");
+            if (isStoreAddress) {
+                calculatedDistanceText = "0 km (Na nossa loja)";
+                calculatedDeliveryFee = 0.00; 
+                showFreightResult();
+                btnCalc.innerHTML = originalBtnText;
+                lucide.createIcons();
+                return;
+            }
+
+            const origin = "Av. Presidente Vargas, 465, Jardim do Lago, Atibaia, SP, Brasil";
+            const destination = `${street}, ${number}, ${neighborhood}, Atibaia, SP, Brasil`;
+
+            try {
+                const response = await fetch(`https://api.distancematrix.ai/maps/api/distancematrix/json?origins=${encodeURIComponent(origin)}&destinations=${encodeURIComponent(destination)}&key=${DISTANCE_MATRIX_API_KEY}`);
+                const data = await response.json();
+
+                if(data.status === "OK" && data.rows[0].elements[0].status === "OK") {
+                    processarDistancia(data.rows[0].elements[0].distance.value, data.rows[0].elements[0].distance.text);
+                } 
+                else if (data.status === "OK" && (data.rows[0].elements[0].status === "ZERO_RESULTS" || data.rows[0].elements[0].status === "NOT_FOUND")) {
+                    console.warn("Número exato não localizado, a calcular distância aproximada pela rua.");
+                    const fallbackDest = `${street}, ${neighborhood}, Atibaia, SP, Brasil`;
+                    const fallbackResp = await fetch(`https://api.distancematrix.ai/maps/api/distancematrix/json?origins=${encodeURIComponent(origin)}&destinations=${encodeURIComponent(fallbackDest)}&key=${DISTANCE_MATRIX_API_KEY}`);
+                    const fallbackData = await fallbackResp.json();
+                    
+                    if(fallbackData.status === "OK" && fallbackData.rows[0].elements[0].status === "OK") {
+                        processarDistancia(fallbackData.rows[0].elements[0].distance.value, fallbackData.rows[0].elements[0].distance.text + " (Aprox.)");
+                    } else {
+                        showToast("Não foi possível traçar uma rota aproximada. Verifique se o endereço pertence mesmo a Atibaia.");
+                    }
+                } else {
+                    showToast("Não foi possível traçar a rota para o endereço informado. Verifique os dados.");
+                }
+            } catch(e) {
+                console.error(e);
+                showToast("Erro ao conectar com o serviço de GPS. Tente novamente.");
+            } finally {
+                btnCalc.innerHTML = originalBtnText;
+                lucide.createIcons();
+            }
+        };
+
+        function processarDistancia(distanceValueMeters, distanceText) {
+            calculatedDistanceText = distanceText;
+            let km = distanceValueMeters / 1000;
+            
+            if (km > 7.0) {
+                showToast(`A distância é de ${calculatedDistanceText}. Infelizmente, não realizamos entregas acima de 7 km (Setor 4). Selecione "Retirar" ou altere o endereço.`);
+                calculatedDeliveryFee = null;
+                document.getElementById('freight-result').classList.add('hidden');
+                updateCartTotal();
+                return;
+            }
+
+            let fee = 0;
+            if (km <= 3.0) fee = 0.00;       
+            else if (km <= 4.5) fee = 5.00;  
+            else if (km <= 6.0) fee = 7.00;  
+            else if (km <= 7.0) fee = 10.00; 
+
+            calculatedDeliveryFee = fee;
+            showFreightResult();
+        }
+
+        function showFreightResult() {
+            const resEl = document.getElementById('freight-result');
+            document.getElementById('freight-distance').innerHTML = `<i data-lucide="route" size="16"></i> ${calculatedDistanceText}`;
+            document.getElementById('freight-value').innerText = calculatedDeliveryFee > 0 ? `R$ ${calculatedDeliveryFee.toFixed(2).replace('.',',')}` : 'Grátis';
+            resEl.classList.remove('hidden');
+            lucide.createIcons();
+            updateCartTotal();
+        }
+
+        // --- DADOS DO CARDÁPIO ---
+        const menuData = [
+            {
+                id: 1,
+                name: "Brigadeiro Ao Leite",
+                description: "O clássico irresistível. Chocolate nobre ao leite e granulado crocante.",
+                price: 6.00,
+                videoUrl: "Video_aoLeite.mp4", 
+                modelUrl: "", 
+                poster: "https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&q=80&w=600", 
+                badge: "Clássico"
+            },
+            {
+                id: 2,
+                name: "Ninho com Nutella",
+                description: "Massa aveludada de Leite Ninho recheada com pura Nutella.",
+                price: 6.00,
+                videoUrl: "Video_NinhoComNutella.mp4", 
+                modelUrl: "",
+                poster: "https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&q=80&w=600",
+                badge: "Mais Vendido"
+            },
+            {
+                id: 3,
+                name: "Meio Amargo",
+                description: "Intensidade na medida certa. Chocolate 70% cacau para paladares refinados.",
+                price: 6.00,
+                videoUrl: "Video_MeioAmargo.mp4", 
+                modelUrl: "", 
+                poster: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&q=80&w=600",
+                badge: "Premium"
+            },
+            {
+                id: 4,
+                name: "Beijinho de Coco",
+                description: "Coco fresco ralado e leite condensado cremoso. Doçura tropical.",
+                price: 6.00,
+                videoUrl: "Video_Beijinho.mp4", 
+                modelUrl: "",
+                poster: "https://images.unsplash.com/photo-1599599810653-985346f18bc6?auto=format&fit=crop&q=80&w=600",
+                badge: null
+            },
+            {
+                id: 5,
+                name: "Cajuzinho",
+                description: "A tradição do amendoim torrado com um toque de cacau.",
+                price: 6.00,
+                videoUrl: "Video_Cajuzinho.mp4", 
+                modelUrl: "",
+                poster: "https://images.unsplash.com/photo-1628108426038-fbd3f7737233?auto=format&fit=crop&q=80&w=600",
+                badge: null
+            },
+            {
+                id: 6,
+                name: "Casadinho",
+                description: "O encontro perfeito: metade brigadeiro tradicional, metade brigadeiro branco.",
+                price: 6.00,
+                videoUrl: "Video_Casadinho.mp4", 
+                modelUrl: "",
+                poster: "https://images.unsplash.com/photo-1675283738965-0da324545d98?auto=format&fit=crop&q=80&w=600",
+                badge: "Favorito"
+            },
+            {
+                id: 7,
+                name: "Ninho Trufado",
+                description: "Explosão de cremosidade com recheio trufado especial.",
+                price: 6.00,
+                videoUrl: "Video_NinhoTrufado.mp4", 
+                modelUrl: "",
+                poster: "https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&q=80&w=600",
+                badge: "Novo"
+            }
+        ];
+
+        // --- ESTADO DA APLICAÇÃO ---
+        const gridContainer = document.getElementById('menu-grid');
+        
+        let cart = [];
+        let currentBoxItems = []; 
+        let itemQuantities = {}; 
+        
+        let currentBoxSize = 0;
+        let currentBoxCount = 0;
+        
+        let deliveryMethod = 'delivery'; 
+
+        menuData.forEach(item => { itemQuantities[item.id] = 1; });
+
+        // --- LÓGICA DE RENDERIZAÇÃO DO CARDÁPIO ---
+        function renderMenu() {
+            gridContainer.innerHTML = menuData.map(item => {
+                
+                let mediaContent = '';
+
+                if (item.videoUrl && item.videoUrl.trim() !== "") {
+                    mediaContent = `
+                        <div class="w-full h-full relative bg-brand-cream/20 video-360-container cursor-grab overflow-hidden group">
+                            <video 
+                                src="${item.videoUrl}" 
+                                poster="${item.poster}" 
+                                autoplay loop muted playsinline preload="auto"
+                                class="w-full h-full object-cover pointer-events-none select-none">
+                            </video>
+                            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none bg-black/10">
+                                <div class="bg-white/80 backdrop-blur-md px-3 py-1 rounded-full text-brand-bordeaux text-xs font-bold flex items-center gap-2 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform">
+                                    <i data-lucide="move-horizontal" size="14"></i> Arraste para Girar
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-brand-bordeaux/80 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-sm">
+                                <i data-lucide="rotate-3d" class="inline-block w-3 h-3 mr-1"></i> 360 Real
+                            </div>
+                        </div>
+                    `;
+                } else if (item.modelUrl && item.modelUrl.trim() !== "") {
+                     const safeUrl = item.modelUrl; 
+                     mediaContent = `
+                        <model-viewer src="${safeUrl}" poster="${item.poster}" alt="Modelo 3D de ${item.name}" environment-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr" shadow-intensity="1.8" shadow-softness="0.5" exposure="1.2" tone-mapping="aces" camera-controls auto-rotate rotation-per-second="20deg" ar touch-action="pan-y" class="w-full h-full">
+                            <div slot="poster" class="w-full h-full flex items-center justify-center bg-brand-cream/50 absolute top-0 left-0 transition-opacity duration-500">
+                                <span class="text-sm text-brand-brown animate-pulse font-serif italic font-bold">Preparando delícia 3D...</span>
+                            </div>
+                            <div slot="error" class="w-full h-full flex flex-col items-center justify-center bg-brand-cream absolute top-0 left-0 p-4 text-center z-20 border-2 border-brand-bordeaux/20">
+                                <i data-lucide="file-warning" class="text-brand-bordeaux mb-2 h-8 w-8"></i>
+                                <span class="text-xs text-brand-bordeaux font-bold uppercase mb-1">Arquivo não encontrado</span>
+                                <span class="text-[10px] text-brand-brown">Tentando abrir:<br/><b>${item.modelUrl}</b></span>
+                            </div>
+                       </model-viewer>
+                     `;
+                } else {
+                    mediaContent = `
+                       <div class="w-full h-full overflow-hidden relative group">
+                        <img src="${item.poster}" alt="${item.name}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full flex flex-col items-center justify-center bg-gray-100 text-gray-400 p-4 text-center\'><i data-lucide=\'image-off\' class=\'mb-2\'></i><span class=\'text-xs font-bold\'>Imagem não encontrada</span></div>'; lucide.createIcons();" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/5"></div>
+                       </div>
+                    `;
+                }
+
+                return `
+                <div id="card-item-${item.id}" class="glass-card rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col relative group bg-white">
+                    ${item.badge ? `<span class="absolute top-4 left-4 z-10 bg-brand-gold text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wide shadow-md">${item.badge}</span>` : ''}
+                    
+                    <div class="bg-gradient-to-b from-white to-brand-cream/30 h-[300px] w-full relative">
+                        ${mediaContent}
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-grow bg-white">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-2xl font-serif font-bold text-brand-bordeaux leading-none">${item.name}</h3>
+                            <span class="text-lg font-bold text-brand-bordeaux whitespace-nowrap">R$ ${item.price.toFixed(2).replace('.',',')}</span>
+                        </div>
+                        <p class="text-brand-brown text-sm mb-6 font-medium flex-grow leading-relaxed">${item.description}</p>
+                        
+                        <div class="mt-auto border-t border-brand-brown/10 pt-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-sm font-bold text-brand-brown uppercase tracking-wider">Quantidade</span>
+                                <div class="flex items-center gap-3 bg-brand-cream px-2 py-1 rounded-xl border border-brand-brown/10 shadow-sm">
+                                    <button onclick="changeQuantity(${item.id}, -1)" class="text-brand-bordeaux hover:text-brand-terracotta p-1 transition"><i data-lucide="minus" size="16"></i></button>
+                                    <span id="qty-${item.id}" class="font-bold text-xl text-brand-bordeaux w-6 text-center select-none">1</span>
+                                    <button onclick="changeQuantity(${item.id}, 1)" class="text-brand-bordeaux hover:text-brand-terracotta p-1 transition"><i data-lucide="plus" size="16"></i></button>
+                                </div>
+                            </div>
+                            
+                            <button id="btn-add-${item.id}" onclick="addToCart(${item.id})" class="w-full py-4 border-2 border-brand-bordeaux text-brand-bordeaux rounded-xl hover:bg-brand-bordeaux hover:text-white transition duration-300 font-serif font-bold flex items-center justify-center gap-2 group-hover:bg-brand-bordeaux group-hover:text-white text-lg">
+                                <span id="btn-text-${item.id}">Escolher Caixa</span>
+                                <i id="btn-icon-${item.id}" data-lucide="arrow-up" size="20"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+            init360Videos();
+        }
+
+        // --- LÓGICA DE QUANTIDADE ---
+        window.changeQuantity = function(id, delta) {
+            // BLOQUEIO SE NÃO HOUVER CAIXA SELECIONADA
+            if (currentBoxSize === 0) {
+                window.addToCart(id); 
+                return;
+            }
+
+            let current = itemQuantities[id];
+            let newVal = current + delta;
+            
+            if (newVal < 1) newVal = 1; 
+            
+            if (currentBoxSize > 0) {
+                let availableSlots = currentBoxSize - currentBoxCount;
+                if (newVal > availableSlots) {
+                    newVal = availableSlots > 0 ? availableSlots : 1;
+                    const banner = document.getElementById('box-banner');
+                    banner.classList.add('border-brand-terracotta');
+                    setTimeout(() => banner.classList.remove('border-brand-terracotta'), 300);
+                }
+            }
+
+            itemQuantities[id] = newVal;
+            document.getElementById(`qty-${id}`).innerText = newVal;
+        };
+
+        // --- LÓGICA DE MONTAR CAIXA ---
+        window.startBox = function(size) {
+            currentBoxSize = size;
+            currentBoxCount = 0;
+            currentBoxItems = []; 
+            
+            menuData.forEach(item => { 
+                itemQuantities[item.id] = 1; 
+                document.getElementById(`qty-${item.id}`).innerText = 1;
+                document.getElementById(`card-item-${item.id}`).classList.add('building-box-highlight');
+            });
+
+            document.getElementById('box-banner').classList.remove('translate-y-full');
+            updateBoxUI();
+            
+            document.getElementById('sabores-title').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        window.updateBoxUI = function() {
+            const progress = document.getElementById('box-progress');
+            progress.innerText = `${currentBoxCount}/${currentBoxSize}`;
+            
+            progress.classList.remove('scale-110', 'bg-white');
+            void progress.offsetWidth; 
+            progress.classList.add('scale-110');
+            setTimeout(() => progress.classList.remove('scale-110'), 200);
+
+            if (currentBoxCount >= currentBoxSize) {
+                document.getElementById('box-status-text').innerHTML = "<span class='text-brand-gold font-bold'>Caixa Completa!</span> Clique em Concluir.";
+                document.getElementById('box-finish-btn').classList.remove('hidden');
+                document.getElementById('box-progress').classList.replace('text-brand-bordeaux', 'text-white');
+                document.getElementById('box-progress').classList.replace('bg-brand-gold', 'bg-green-500');
+            } else {
+                let faltam = currentBoxSize - currentBoxCount;
+                document.getElementById('box-status-text').innerText = `Falta${faltam > 1 ? 'm' : ''} ${faltam} unidade${faltam > 1 ? 's' : ''} para completar.`;
+                document.getElementById('box-finish-btn').classList.add('hidden');
+                document.getElementById('box-progress').classList.replace('bg-green-500', 'bg-brand-gold');
+                document.getElementById('box-progress').classList.replace('text-white', 'text-brand-bordeaux');
+            }
+
+            menuData.forEach(item => {
+                const btnText = document.getElementById(`btn-text-${item.id}`);
+                const btnIcon = document.getElementById(`btn-icon-${item.id}`);
+                if (currentBoxSize > 0) {
+                    btnText.innerText = "Pôr na Caixa";
+                    btnIcon.setAttribute('data-lucide', 'plus');
+                } else {
+                    btnText.innerText = "Escolher Caixa";
+                    btnIcon.setAttribute('data-lucide', 'arrow-up');
+                }
+            });
+            lucide.createIcons();
+        };
+
+        window.cancelBox = function() {
+            currentBoxSize = 0;
+            currentBoxCount = 0;
+            currentBoxItems = [];
+            document.getElementById('box-banner').classList.add('translate-y-full');
+            
+            menuData.forEach(item => { 
+                document.getElementById(`card-item-${item.id}`).classList.remove('building-box-highlight');
+            });
+            updateBoxUI(); 
+        };
+
+        window.finishBox = function() {
+            const boxPrice = currentBoxSize === 4 ? 24.00 : 36.00;
+            
+            cart.push({
+                id: Date.now() + Math.random(),
+                type: 'box',
+                size: currentBoxSize,
+                items: [...currentBoxItems],
+                price: boxPrice,
+                qty: 1
+            });
+            
+            updateCartTotal();
+            
+            const btn = document.getElementById('box-finish-btn');
+            btn.innerHTML = `<i data-lucide="check" size="18"></i> Adicionado à Sacola!`;
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                cancelBox(); 
+                btn.innerHTML = `<i data-lucide="check-circle" size="18"></i> Concluir Caixa`;
+                toggleCart(); 
+            }, 1500);
+        };
+
+        // --- LÓGICA DE ADICIONAR ---
+        window.addToCart = function(id) {
+            if (currentBoxSize === 0) {
+                const box4 = document.getElementById('box-option-4');
+                const box6 = document.getElementById('box-option-6');
+                
+                box4.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                setTimeout(() => {
+                    box4.classList.replace('border-transparent', 'border-brand-bordeaux');
+                    box6.classList.replace('border-transparent', 'border-brand-bordeaux');
+                    box4.classList.add('scale-[1.02]', 'shadow-[0_0_25px_rgba(117,19,28,0.4)]');
+                    box6.classList.add('scale-[1.02]', 'shadow-[0_0_25px_rgba(117,19,28,0.4)]');
+                }, 300);
+                
+                setTimeout(() => {
+                    box4.classList.replace('border-brand-bordeaux', 'border-transparent');
+                    box6.classList.replace('border-brand-bordeaux', 'border-transparent');
+                    box4.classList.remove('scale-[1.02]', 'shadow-[0_0_25px_rgba(117,19,28,0.4)]');
+                    box6.classList.remove('scale-[1.02]', 'shadow-[0_0_25px_rgba(117,19,28,0.4)]');
+                }, 1500);
+
+                setTimeout(() => showToast("Por favor, escolha primeiro uma caixa (4 ou 6 unidades) para começar a adicionar os sabores!"), 400);
+                return;
+            }
+
+            let qtyToAdd = itemQuantities[id];
+            const menuItem = menuData.find(i => i.id === id);
+
+            if (currentBoxCount >= currentBoxSize) {
+                const banner = document.getElementById('box-banner');
+                banner.classList.add('border-brand-terracotta');
+                setTimeout(() => banner.classList.remove('border-brand-terracotta'), 300);
+                return;
+            }
+
+            if (currentBoxCount + qtyToAdd > currentBoxSize) {
+                qtyToAdd = currentBoxSize - currentBoxCount;
+                itemQuantities[id] = qtyToAdd;
+                document.getElementById(`qty-${id}`).innerText = qtyToAdd;
+            }
+            
+            let existingBoxItem = currentBoxItems.find(i => i.id === id);
+            if (existingBoxItem) {
+                existingBoxItem.qty += qtyToAdd;
+            } else {
+                currentBoxItems.push({ id: id, name: menuItem.name, qty: qtyToAdd });
+            }
+
+            currentBoxCount += qtyToAdd;
+            updateBoxUI();
+            showButtonFeedback(id, 'Na Caixa!');
+            
+            setTimeout(() => {
+                itemQuantities[id] = 1;
+                document.getElementById(`qty-${id}`).innerText = 1;
+            }, 500);
+        };
+
+        function showButtonFeedback(id, text) {
+            const btn = document.getElementById(`btn-add-${id}`);
+            const btnText = document.getElementById(`btn-text-${id}`);
+            const btnIcon = document.getElementById(`btn-icon-${id}`);
+            
+            const originalText = btnText.innerText;
+            const originalIcon = btnIcon.getAttribute('data-lucide');
+            
+            btn.classList.add('bg-brand-bordeaux', 'text-white', 'border-brand-bordeaux');
+            btnText.innerText = text;
+            btnIcon.setAttribute('data-lucide', 'check');
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                btn.classList.remove('bg-brand-bordeaux', 'text-white', 'border-brand-bordeaux');
+                btnText.innerText = originalText;
+                btnIcon.setAttribute('data-lucide', originalIcon);
+                lucide.createIcons();
+            }, 1000);
+        }
+
+        // --- SISTEMA DE CARRINHO E CHECKOUT (REFORMULADO) ---
+        window.updateCartTotal = function() {
+            let count = cart.reduce((sum, c) => sum + c.qty, 0);
+            const badges = [document.getElementById('cart-count'), document.getElementById('cart-count-mobile')].filter(Boolean);
+            
+            badges.forEach(badge => {
+                badge.innerText = count;
+                if (count > 0) {
+                    badge.classList.remove('opacity-0');
+                    badge.classList.add('scale-125', 'bg-brand-gold', 'text-brand-bordeaux');
+                    setTimeout(() => badge.classList.remove('scale-125', 'bg-brand-gold', 'text-brand-bordeaux'), 300);
+                } else {
+                    badge.classList.add('opacity-0');
+                }
+            });
+            renderCart();
+        };
+
+        window.toggleCart = function() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        };
+
+        window.removeFromCart = function(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartTotal();
+        };
+
+        // Atualizar quantidade direto na sacola
+        window.updateCartItemQty = function(id, delta) {
+            const cartItem = cart.find(c => c.id === id);
+            if (cartItem) {
+                cartItem.qty += delta;
+                if (cartItem.qty <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartTotal(); 
+                }
+            }
+        };
+
+        window.renderCart = function() {
+            const container = document.getElementById('cart-items-container');
+            const deliveryConfig = document.getElementById('delivery-config-container');
+            const subtotalEl = document.getElementById('cart-subtotal-price');
+            const totalEl = document.getElementById('cart-total-price');
+            const feeRow = document.getElementById('cart-delivery-fee-row');
+            const feeEl = document.getElementById('cart-delivery-fee');
+            
+            let subtotal = 0;
+            
+            // ESTADO VAZIO MAIS CONVIDATIVO
+            if (cart.length === 0) {
+                deliveryConfig.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center h-full text-center mt-12 px-6 pb-12">
+                        <div class="w-24 h-24 bg-brand-cream rounded-full flex items-center justify-center mb-6 border-2 border-brand-gold/30 shadow-inner">
+                            <i data-lucide="shopping-bag" class="h-10 w-10 text-brand-gold"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-brand-bordeaux mb-2">Sua sacola está vazia</h4>
+                        <p class="text-brand-brown text-sm mb-8 font-medium">Parece que você ainda não escolheu suas delícias. Vamos dar uma olhada no cardápio?</p>
+                        <button onclick="toggleCart()" class="px-8 py-4 bg-brand-bordeaux text-brand-cream rounded-xl hover:bg-brand-brown transition duration-300 font-bold shadow-md hover:shadow-lg">
+                            Explorar Cardápio
+                        </button>
+                    </div>`;
+                subtotalEl.innerText = "R$ 0,00";
+                totalEl.innerText = "R$ 0,00";
+                feeRow.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+            
+            // SE TIVER ITENS, MOSTRA AS CONFIGURAÇÕES DE ENTREGA
+            deliveryConfig.classList.remove('hidden');
+
+            container.innerHTML = cart.map(c => {
+                if (c.type === 'box') {
+                    subtotal += c.price * c.qty;
+                    const itemsList = c.items.map(i => `<li class="text-sm text-brand-brown font-bold flex items-center gap-2"><span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>${i.qty}x ${i.name}</li>`).join('');
+                    
+                    return `
+                        <div class="bg-white p-5 rounded-2xl border-2 border-brand-gold/40 shadow-sm relative group transition-all hover:shadow-md">
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-brand-gold/20 rounded-xl flex items-center justify-center text-brand-bordeaux flex-shrink-0">
+                                        <i data-lucide="package" size="24"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-serif font-bold text-brand-bordeaux text-xl leading-tight pr-6">Caixa Requinte ${c.size} un.</h5>
+                                        <p class="text-brand-bordeaux font-bold text-sm mt-0.5">R$ ${c.price.toFixed(2).replace('.',',')}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-brand-cream rounded-xl p-4 mb-4 border border-brand-brown/10">
+                                <ul class="space-y-2">
+                                    ${itemsList}
+                                </ul>
+                            </div>
+                            
+                            <div class="flex items-center justify-between border-t-2 border-brand-brown/10 pt-4">
+                                <div class="flex items-center bg-white rounded-lg border-2 border-brand-brown/10">
+                                    <button onclick="updateCartItemQty(${c.id}, -1)" class="px-3 py-1.5 text-brand-bordeaux hover:text-brand-terracotta transition"><i data-lucide="minus" size="14"></i></button>
+                                    <span class="font-bold text-sm text-brand-bordeaux w-6 text-center select-none">${c.qty}</span>
+                                    <button onclick="updateCartItemQty(${c.id}, 1)" class="px-3 py-1.5 text-brand-bordeaux hover:text-brand-terracotta transition"><i data-lucide="plus" size="14"></i></button>
+                                </div>
+                                <span class="text-brand-brown font-extrabold text-base">R$ ${(c.price * c.qty).toFixed(2).replace('.',',')}</span>
+                            </div>
+                            
+                            <button onclick="removeFromCart(${c.id})" class="absolute top-4 right-4 text-brand-brown/40 hover:text-red-600 transition p-1.5 bg-white rounded-full hover:bg-red-50" title="Remover item">
+                                <i data-lucide="trash-2" size="18"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+            }).join('');
+            
+            // Calculo Dinâmico de Frete Atualizado
+            let deliveryFee = 0;
+            if (deliveryMethod === 'delivery') {
+                if (calculatedDeliveryFee !== null) {
+                    deliveryFee = calculatedDeliveryFee;
+                    feeRow.classList.remove('hidden');
+                    feeEl.innerText = deliveryFee > 0 ? `R$ ${deliveryFee.toFixed(2).replace('.',',')}` : 'Grátis';
+                } else {
+                    feeRow.classList.remove('hidden');
+                    feeEl.innerText = 'Pendente';
+                }
+            } else {
+                feeRow.classList.add('hidden');
+            }
+
+            let total = subtotal + deliveryFee;
+
+            subtotalEl.innerText = `R$ ${subtotal.toFixed(2).replace('.',',')}`;
+            totalEl.innerText = `R$ ${total.toFixed(2).replace('.',',')}`;
+            
+            lucide.createIcons();
+        };
+
+        // Lógica de Troca de Delivery/Pickup
+        window.setDeliveryMethod = function(method) {
+            deliveryMethod = method;
+            const btnDelivery = document.getElementById('btn-delivery');
+            const btnPickup = document.getElementById('btn-pickup');
+            const infoDelivery = document.getElementById('delivery-info');
+            const infoPickup = document.getElementById('pickup-info');
+
+            if (method === 'delivery') {
+                btnDelivery.classList.replace('bg-white', 'bg-brand-bordeaux');
+                btnDelivery.classList.replace('text-brand-bordeaux', 'text-brand-cream');
+                
+                btnPickup.classList.replace('bg-brand-bordeaux', 'bg-white');
+                btnPickup.classList.replace('text-brand-cream', 'text-brand-bordeaux');
+                
+                infoDelivery.classList.remove('hidden');
+                infoPickup.classList.add('hidden');
+            } else {
+                btnPickup.classList.replace('bg-white', 'bg-brand-bordeaux');
+                btnPickup.classList.replace('text-brand-bordeaux', 'text-brand-cream');
+                
+                btnDelivery.classList.replace('bg-brand-bordeaux', 'bg-white');
+                btnDelivery.classList.replace('text-brand-cream', 'text-brand-bordeaux');
+                
+                infoPickup.classList.remove('hidden');
+                infoDelivery.classList.add('hidden');
+            }
+            updateCartTotal(); 
+        };
+
+        window.checkoutWhatsApp = function() {
+            if (cart.length === 0) {
+                showToast("Sua sacola está vazia! Escolha uma caixa e adicione suas delícias antes de finalizar.");
+                return;
+            }
+
+            let deliveryAddressStr = "";
+            let deliveryNeighborhoodStr = "";
+            let deliveryFeeStr = "";
+            let finalTotal = 0;
+            let subtotal = 0;
+            
+            if (deliveryMethod === 'delivery') {
+                const street = document.getElementById('delivery-street').value.trim();
+                const number = document.getElementById('delivery-number').value.trim();
+                const neighborhood = document.getElementById('delivery-neighborhood').value.trim();
+                const complement = document.getElementById('delivery-complement').value.trim();
+                const cepInput = document.getElementById('delivery-cep').value.trim();
+
+                if (!street || !number || !neighborhood) {
+                    showToast("Por favor, preencha o endereço completo para entrega.");
+                    return;
+                }
+
+                if (calculatedDeliveryFee === null) {
+                    showToast("Por favor, clique em 'Calcular Valor do Frete' antes de finalizar a encomenda.");
+                    const btnCalc = document.getElementById('btn-calc-frete');
+                    btnCalc.classList.add('bg-brand-gold', 'scale-105');
+                    setTimeout(() => btnCalc.classList.remove('bg-brand-gold', 'scale-105'), 500);
+                    return;
+                }
+
+                deliveryNeighborhoodStr = neighborhood;
+                let cepVal = cepInput.replace(/\D/g, '');
+                deliveryAddressStr = `${street}, ${number} - ${neighborhood}`;
+                if (complement) deliveryAddressStr += ` (Comp: ${complement})`;
+                if (cepVal) deliveryAddressStr += ` - CEP: ${cepVal}`;
+                
+                finalTotal += calculatedDeliveryFee;
+                deliveryFeeStr = calculatedDeliveryFee > 0 ? `R$ ${calculatedDeliveryFee.toFixed(2).replace('.',',')}` : 'Grátis';
+            }
+
+            let msg = "Olá, Donna Requinte! 🍫\nGostaria de finalizar meu pedido:\n\n";
+            
+            cart.forEach(c => {
+                if (c.type === 'box') {
+                    msg += `📦 *${c.qty}x Caixa Personalizada (${c.size} un.)* - R$ ${(c.price * c.qty).toFixed(2).replace('.',',')}\n`;
+                    c.items.forEach(i => {
+                        msg += `   ▫️ ${i.qty}x ${i.name}\n`;
+                    });
+                    subtotal += c.price * c.qty;
+                    msg += `\n`;
+                }
+            });
+            
+            finalTotal += subtotal;
+            
+            msg += `\n*Subtotal: R$ ${subtotal.toFixed(2).replace('.',',')}*\n`;
+
+            if (deliveryMethod === 'delivery') {
+                msg += `\n🛵 *Método:* Entrega\n`;
+                msg += `📍 *Endereço:* ${deliveryAddressStr}\n`;
+                msg += `📏 *Distância:* ${calculatedDistanceText}\n`;
+                msg += `💸 *Taxa de Entrega:* ${deliveryFeeStr}\n`;
+            } else {
+                msg += `\n🛍️ *Método:* Retirada no Ateliê (Av. Pres. Vargas, 465 - Jd do Lago)\n`;
+            }
+
+            msg += `\n*VALOR TOTAL: R$ ${finalTotal.toFixed(2).replace('.',',')}*\n`;
+            
+            const encodedMsg = encodeURIComponent(msg);
+            
+            const phoneNumber = "5511940238554"; 
+            
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMsg}`, '_blank');
+        };
+
+        // --- LÓGICA DE VÍDEO 360 (Arrastar para Girar) ---
+        function init360Videos() {
+            const containers = document.querySelectorAll('.video-360-container');
+            
+            containers.forEach(container => {
+                const video = container.querySelector('video');
+                if(!video) return;
+
+                const enforceSpeed = () => {
+                    if (video.playbackRate !== VIDEO_PLAYBACK_SPEED) {
+                        video.playbackRate = VIDEO_PLAYBACK_SPEED;
+                    }
+                };
+
+                video.defaultPlaybackRate = VIDEO_PLAYBACK_SPEED;
+                video.playbackRate = VIDEO_PLAYBACK_SPEED;
+                
+                video.addEventListener('loadedmetadata', enforceSpeed);
+                video.addEventListener('play', enforceSpeed);
+                video.addEventListener('ratechange', enforceSpeed);
+
+                let isDragging = false;
+                let startX = 0;
+                let initialTime = 0;
+                const sensitivity = 0.0035; 
+
+                const startDrag = (e) => {
+                    isDragging = true;
+                    video.pause(); 
+                    startX = e.pageX || e.touches[0].pageX;
+                    initialTime = video.currentTime;
+                    container.classList.remove('cursor-grab');
+                    container.classList.add('cursor-grabbing');
+                };
+
+                const onDrag = (e) => {
+                    if (!isDragging) return;
+                    e.preventDefault(); 
+                    const currentX = e.pageX || (e.touches ? e.touches[0].pageX : 0);
+                    const deltaX = currentX - startX;
+                    let newTime = initialTime + (deltaX * sensitivity);
+                    
+                    if (newTime < 0) newTime = video.duration + newTime;
+                    if (newTime > video.duration) newTime = newTime % video.duration;
+                    
+                    video.currentTime = newTime;
+                };
+
+                const stopDrag = () => {
+                    if(isDragging) {
+                        isDragging = false;
+                        container.classList.remove('cursor-grabbing');
+                        container.classList.add('cursor-grab');
+                        video.play(); 
+                    }
+                };
+
+                container.addEventListener('mousedown', startDrag);
+                container.addEventListener('touchstart', startDrag);
+                window.addEventListener('mousemove', onDrag);
+                window.addEventListener('touchmove', onDrag);
+                window.addEventListener('mouseup', stopDrag);
+                window.addEventListener('touchend', stopDrag);
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'bg-white/80', 'backdrop-blur-lg');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', renderMenu);
+
+    </script>
+</body>
+</html>
